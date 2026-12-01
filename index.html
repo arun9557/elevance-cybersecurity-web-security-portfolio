@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElevanceSkills Cybersecurity Web Application Security & VAPT Portfolio</title>
+  <meta name="description" content="Cybersecurity Web Application Security Assessment & VAPT Portfolio - ElevanceSkills Internship.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --card-hover: #1e293b;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: all 0.2s; }
+    a:hover { text-decoration: underline; color: #7dd3fc; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #111827 0%, rgba(11, 15, 25, 0.8) 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 60px 0 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .badge-success {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--success);
+    }
+
+    .badge-danger {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 16px;
+      background: rgba(17, 24, 39, 0.6);
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .meta-item strong { color: var(--text); }
+
+    /* KPI Metrics Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 36px 0;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .kpi-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin: 50px 0 24px;
+      text-align: center;
+    }
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Task Cards Grid */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .task-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      border-color: #374151;
+    }
+
+    .task-top { margin-bottom: 16px; }
+    .task-number {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .task-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .task-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .task-tag {
+      background: #1f2937;
+      color: #94a3b8;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #0284c7;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+      text-decoration: none;
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: #1f2937;
+      text-decoration: none;
+    }
+
+    /* Table Styles */
+    .table-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    th {
+      background: #161e2e;
+      color: #9ca3af;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(30, 41, 59, 0.4); }
+
+    /* Code & Architecture Block */
+    pre.code-view {
+      background: #030712;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      margin-top: 60px;
+      padding-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="badge badge-success">Internship Status: All 6 Tasks Completed & Verified</div>
+      <h1>Cybersecurity Web Application Security & VAPT Portfolio</h1>
+      <p class="subtitle">
+        Real-Time Security Assessment, Penetration Testing, OWASP Top 10 Exploitation, and Responsible Vulnerability Disclosure Program (VDP) Engineering.
+      </p>
+
+      <div class="meta-bar">
+        <div class="meta-item">Internship Provider: <strong>ElevanceSkills</strong></div>
+        <div class="meta-item">Program Track: <strong>Learn to Hack Real-Time Web Applications</strong></div>
+        <div class="meta-item">Standard: <strong>OWASP Top 10:2021 & NIST SP 800-115</strong></div>
+        <div class="meta-item">Target Application: <strong>FinVault Microservices Lab</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- KPI Metric Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">7</div>
+        <div class="kpi-label">Vulnerabilities Identified</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" style="color: var(--danger);">2</div>
+        <div class="kpi-label">Critical P1 Severity Flaws</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" style="color: var(--warning);">2</div>
+        <div class="kpi-label">High P2 Severity Flaws</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" style="color: var(--success);">100%</div>
+        <div class="kpi-label">Assigned Tasks Complete</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Custom Python Exploits</div>
+      </div>
+    </div>
+
+    <!-- Quick Action Navigation -->
+    <div style="display:flex; justify-content:center; gap:16px; margin: 30px 0; flex-wrap: wrap;">
+      <a href="report.html" class="btn btn-primary" target="_blank">📖 Read Consolidated Academic Report</a>
+      <a href="06_Final_Submission_Deliverables/Vulnerability_Summary_Matrix.csv" class="btn btn-outline" download>📊 Download Vulnerability Matrix (.CSV)</a>
+      <a href="https://drive.google.com/drive/folders/1xkx23n9qCg753Tr3u7rBarhj5_vAF7N1?usp=sharing" class="btn btn-outline" target="_blank">📁 Google Drive Deliverables (PDF & CSV)</a>
+      <a href="https://github.com/arun9557/elevance-cybersecurity-web-security-portfolio" class="btn btn-outline" target="_blank">🐙 GitHub Repository Source</a>
+    </div>
+
+    <!-- Six Core Tasks Grid -->
+    <div class="section-header">
+      <h2>Six Completed Internship Tasks</h2>
+      <p>Systematic breakdown of the end-to-end security assessment lifecycle</p>
+    </div>
+
+    <div class="tasks-grid">
+
+      <!-- Task 1 & 3 & 6: Bug Bounty & VDP -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-number">Task 1, 3 & 6</div>
+          <h3 class="task-title">VDP Bug Bounty & Post-Mortem Analysis</h3>
+          <p class="task-desc">
+            Responsible vulnerability disclosure program (VDP) execution adhering to Bugcrowd VRT and HackerOne standards. Documented target selection, P1-P4 vulnerability disclosures, and detailed post-mortem reflections.
+          </p>
+          <div class="task-tags">
+            <span class="task-tag">Bugcrowd VRT</span>
+            <span class="task-tag">CVSS v3.1</span>
+            <span class="task-tag">Responsible Disclosure</span>
+          </div>
+        </div>
+        <a href="05_Bug_Bounty_and_VDP_Reports_Task1_3_6/VDP_Bug_Bounty_Vulnerability_Reports.md" class="btn btn-outline">View VDP Reports →</a>
+      </div>
+
+      <!-- Task 2: TryHackMe Room Design -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-number">Task 2</div>
+          <h3 class="task-title">TryHackMe Lab & Room Architecture</h3>
+          <p class="task-desc">
+            Designed a hands-on cybersecurity challenge room simulating realistic web attack vectors. Includes native Python & Docker setup guides, 5 progressive tasks, challenge flags (THM{...}), tiered hints, and full solutions.
+          </p>
+          <div class="task-tags">
+            <span class="task-tag">Docker Container</span>
+            <span class="task-tag">TryHackMe Room</span>
+            <span class="task-tag">Hands-on Flags</span>
+          </div>
+        </div>
+        <a href="04_TryHackMe_Lab_Design_Task2/TryHackMe_Room_Design_and_Lab_Guide.md" class="btn btn-outline">Explore THM Lab Guide →</a>
+      </div>
+
+      <!-- Task 4 & 5: Active Machine Walkthrough -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-number">Task 4 & 5</div>
+          <h3 class="task-title">Active Target Machine Penetration Testing</h3>
+          <p class="task-desc">
+            In-depth technical walkthrough detailing successful and failed exploitation attempts. Documents tools justification (Nmap, Burp Suite, SQLmap), network diagrams, and custom exploit script development.
+          </p>
+          <div class="task-tags">
+            <span class="task-tag">Burp Suite</span>
+            <span class="task-tag">Nmap Recon</span>
+            <span class="task-tag">Failed vs Success</span>
+          </div>
+        </div>
+        <a href="03_Network_Scans_and_Evidence/burp_suite_requests_responses.md" class="btn btn-outline">Inspect HTTP Evidence →</a>
+      </div>
+
+      <!-- Custom Exploit Suite -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-number">Exploit Tooling</div>
+          <h3 class="task-title">Tailored Automated Exploit Suite</h3>
+          <p class="task-desc">
+            Engineered zero-dependency Python exploit tools automating SQLi authentication bypass, IDOR ledger exfiltration, SSRF loopback pivoting, and arbitrary web shell upload verification.
+          </p>
+          <div class="task-tags">
+            <span class="task-tag">Python Requests</span>
+            <span class="task-tag">sqli_auth_bypass</span>
+            <span class="task-tag">ssrf_probe</span>
+          </div>
+        </div>
+        <a href="https://github.com/arun9557/elevance-cybersecurity-web-security-portfolio/tree/main/02_Exploits_and_Custom_Scripts" class="btn btn-outline" target="_blank">View Exploit Scripts →</a>
+      </div>
+
+      <!-- Vulnerable Web App Engine -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-number">Target Infrastructure</div>
+          <h3 class="task-title">FinVault Financial Microservice Lab</h3>
+          <p class="task-desc">
+            Full-stack banking web application built with Flask & SQLite. Accurately simulates OWASP Top 10 flaws including Broken Access Control, SQL Injection, CSRF, and SSRF in an isolated staging environment.
+          </p>
+          <div class="task-tags">
+            <span class="task-tag">Flask Microservice</span>
+            <span class="task-tag">SQLite DB</span>
+            <span class="task-tag">OWASP Top 10</span>
+          </div>
+        </div>
+        <a href="01_Target_Web_Application/app.py" class="btn btn-outline">Inspect App Source →</a>
+      </div>
+
+      <!-- Evidentiary Audit & Checklists -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-number">Quality & Audit</div>
+          <h3 class="task-title">Pre-Submission Audit & Deliverables Package</h3>
+          <p class="task-desc">
+            Complete submission checklist verifying all required technical artifacts, Google Drive public PDF reports, CSV vulnerability datasets, and GitHub Pages verification.
+          </p>
+          <div class="task-tags">
+            <span class="task-tag">Google Drive Ready</span>
+            <span class="task-tag">CSV Matrix</span>
+            <span class="task-tag">PDF Reports</span>
+          </div>
+        </div>
+        <a href="FINAL-SUBMISSION-CHECKLIST.md" class="btn btn-outline">Open Submission Audit →</a>
+      </div>
+
+    </div>
+
+    <!-- Vulnerability Summary Table -->
+    <div class="section-header">
+      <h2>Vulnerability Register & CVSS Matrix</h2>
+      <p>Formal vulnerability scoring aligned with CVSS v3.1 and Bugcrowd VRT</p>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vulnerability Name</th>
+            <th>OWASP Category</th>
+            <th>CWE</th>
+            <th>Severity</th>
+            <th>CVSS 3.1</th>
+            <th>Affected Endpoint</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VULN-001</strong></td>
+            <td>SQL Injection Auth Bypass</td>
+            <td>A03:2021-Injection</td>
+            <td>CWE-89</td>
+            <td><span class="badge badge-danger">P1 - Critical</span></td>
+            <td><strong>9.8</strong></td>
+            <td><code>POST /login</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-002</strong></td>
+            <td>Insecure Direct Object Reference (IDOR)</td>
+            <td>A01:2021-Broken Access</td>
+            <td>CWE-639</td>
+            <td><span class="badge" style="background:rgba(251,191,36,0.15); border-color:var(--warning); color:var(--warning);">P2 - High</span></td>
+            <td><strong>7.5</strong></td>
+            <td><code>GET /dashboard</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-003</strong></td>
+            <td>Arbitrary File Upload (Web Shell)</td>
+            <td>A08:2021-Integrity Failure</td>
+            <td>CWE-434</td>
+            <td><span class="badge badge-danger">P1 - Critical</span></td>
+            <td><strong>9.1</strong></td>
+            <td><code>POST /profile</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-004</strong></td>
+            <td>Server-Side Request Forgery (SSRF)</td>
+            <td>A10:2021-SSRF</td>
+            <td>CWE-918</td>
+            <td><span class="badge" style="background:rgba(251,191,36,0.15); border-color:var(--warning); color:var(--warning);">P2 - High</span></td>
+            <td><strong>7.2</strong></td>
+            <td><code>POST /fetch-avatar</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-005</strong></td>
+            <td>Cross-Site Request Forgery (CSRF)</td>
+            <td>A01:2021-Broken Access</td>
+            <td>CWE-352</td>
+            <td><span class="badge" style="background:rgba(56,189,248,0.15); color:var(--accent);">P3 - Medium</span></td>
+            <td><strong>6.5</strong></td>
+            <td><code>POST /transfer</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-006</strong></td>
+            <td>Cryptographic Failures (Plaintext)</td>
+            <td>A02:2021-Crypto Failures</td>
+            <td>CWE-312</td>
+            <td><span class="badge" style="background:rgba(56,189,248,0.15); color:var(--accent);">P3 - Medium</span></td>
+            <td><strong>6.2</strong></td>
+            <td><code>/database</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-007</strong></td>
+            <td>Security Misconfiguration (Verbose Error)</td>
+            <td>A05:2021-Misconfiguration</td>
+            <td>CWE-209</td>
+            <td><span class="badge" style="background:rgba(156,163,175,0.15); color:#9ca3af;">P4 - Low</span></td>
+            <td><strong>4.3</strong></td>
+            <td><code>POST /login</code></td>
+            <td><span style="color:var(--success);">Verified Exploitable</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Attack Architecture Section -->
+    <div class="section-header">
+      <h2>Attack Flow Architecture & Kill Chain Mapping</h2>
+      <p>Visualizing the adversary path from external reconnaissance to internal data exfiltration</p>
+    </div>
+
+    <pre class="code-view">
++---------------------------------------------------------------------------------------------------+
+|                     FINVAULT WEB APPLICATION PENETRATION TESTING KILL CHAIN                       |
++-------------------+--------------------+--------------------+--------------------+----------------+
+| RECONNAISSANCE    | AUTHENTICATION     | ACCESS CONTROL     | NETWORK PIVOTING   | CODE EXECUTION |
+| Nmap Port Scan    | SQL Injection      | Horizontal IDOR    | SSRF to Loopback   | Unrestricted   |
+| Service Discovery | admin' --          | ?account_id=1..5   | /internal-admin    | File Upload    |
+| Port 5000 / Werkz | Password Bypassed  | Customer Financials| Leaked Secret Keys | Web Shell PoC  |
++-------------------+--------------------+--------------------+--------------------+----------------+
+                                              |
+                                              v
+                              +-------------------------------+
+                              |    STRATEGIC HARDENING        |
+                              | • Parameterized SQL Queries   |
+                              | • Session-Bound Authorization |
+                              | • RFC 1918 Private IP Filter  |
+                              | • Extension & MIME Whitelist  |
+                              +-------------------------------+
+    </pre>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>ElevanceSkills Cybersecurity Web Application Security & VAPT Portfolio © 2026</p>
+      <p style="margin-top:6px; font-size:0.8rem; color:#6b7280;">Document Classification: TLP:CLEAR / Academic & Professional Evaluation Submission</p>
+    </div>
+  </footer>
+
+</body>
+</html>

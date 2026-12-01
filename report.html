@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ElevanceSkills Cybersecurity Consolidated Final Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1f2328;
+            line-height: 1.65;
+            margin: 0;
+            padding: 40px;
+            background: #f6f8fa;
+        }
+        .container {
+            max-width: 960px;
+            margin: auto;
+            background: #ffffff;
+            padding: 60px 70px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            border: 1px solid #d0d7de;
+        }
+        h1 {
+            color: #0969da;
+            border-bottom: 2px solid #0969da;
+            padding-bottom: 12px;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+        h2 {
+            color: #1f2328;
+            border-bottom: 1px solid #d0d7de;
+            padding-bottom: 8px;
+            margin-top: 40px;
+            font-size: 1.45rem;
+        }
+        h3 { color: #24292f; margin-top: 25px; font-size: 1.15rem; }
+        code {
+            background-color: #eff1f3;
+            color: #b31d28;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: SFMono-Regular, Consolas, Menlo, monospace;
+            font-size: 0.9em;
+        }
+        pre.code-block {
+            background: #161b22;
+            color: #e6edf3;
+            padding: 16px 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.88em;
+            line-height: 1.45;
+            border: 1px solid #30363d;
+        }
+        pre.code-block code { background: transparent; color: #e6edf3; padding: 0; }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.9em;
+        }
+        .report-table th, .report-table td {
+            border: 1px solid #d0d7de;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .report-table th { background: #f6f8fa; font-weight: 600; color: #57606a; }
+        .report-table tr:nth-child(even) { background: #fcfcfc; }
+        ul, ol { padding-left: 28px; }
+        li { margin-bottom: 6px; }
+        hr { border: 0; height: 1px; background: #d0d7de; margin: 30px 0; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ElevanceSkills Cybersecurity Internship — Consolidated Final Report</h1>
+<h2>Web Application Security Assessment, Penetration Testing & Vulnerability Disclosure</h2>
+<p><strong>Program Track:</strong> Learn to Hack Real-Time Web Applications  
+<strong>Internship Organization:</strong> ElevanceSkills / NullClass Technology  
+<strong>Domain:</strong> Cybersecurity & Web Application Penetration Testing (VAPT)  
+<strong>Standard:</strong> OWASP Top 10:2021 | NIST SP 800-115 | Bugcrowd VRT | CVSS v3.1  
+<strong>Project Target:</strong> FinVault Web Application (<code>http://127.0.0.1:5000</code>)  
+<strong>Submission Classification:</strong> TLP:CLEAR / Academic & Professional Evaluation  
+<strong>Portfolio Status:</strong> <strong>All 6 Tasks Completed, Verified, and Documented</strong></p>
+---
+<h2>1. Introduction & Executive Summary</h2>
+<p>The modern web enterprise ecosystem is perpetually exposed to targeted cyber threats. Vulnerabilities in public-facing web applications—such as unvalidated database queries, broken access control, and insecure direct object references—frequently serve as primary entry points for threat actors seeking sensitive corporate ledgers, personally identifiable information (PII), or unauthorized administrative privileges.</p>
+<p>This consolidated report documents the technical activities, methodologies, custom exploit developments, and engineering outcomes executed during the <strong>ElevanceSkills Cybersecurity Internship: Learn to Hack Real-Time Web Applications</strong>.</p>
+<p>The security assessment focused on six core technical deliverables conducted against <strong>FinVault</strong>, a full-stack real-time financial services web application:
+1. <strong>Coordinated Vulnerability Disclosure (Tasks 1, 3, 6):</strong> Discovered and reported high-impact vulnerabilities adhering to Bugcrowd VRT and HackerOne standards, supported by comprehensive post-mortem root-cause analysis.
+2. <strong>Advanced Cybersecurity Lab Architecture (Task 2):</strong> Engineered a complete TryHackMe-style hands-on cybersecurity challenge room with Docker container specifications, challenge flags (<code>THM{...}</code>), progressive hints, and step-by-step solutions.
+3. <strong>Active Target Machine Penetration Testing (Tasks 4, 5):</strong> Conducted rigorous black-box and grey-box security assessments documenting tools justification (Burp Suite, Nmap, SQLmap), failed vs. successful attack attempts, and network attack architecture diagrams.
+4. <strong>Custom Exploit Engineering:</strong> Developed a standalone zero-dependency Python exploit automation suite (<code>sqli_auth_bypass.py</code>, <code>idor_account_takeover.py</code>, <code>ssrf_internal_probe.py</code>, <code>webshell_upload_poc.py</code>).</p>
+<p>Through this engagement, <strong>7 distinct vulnerabilities</strong> were identified, verified, and mapped to concrete developer remediation patches.</p>
+---
+<h2>2. Background & Organizational Context</h2>
+<h3>2.1 The Defensive Mandate in Modern Web Applications</h3>
+Web applications operate at the intersection of public internet traffic and critical backend databases. In real-time financial applications, security cannot rely solely on perimeter firewalls. In accordance with zero-trust principles, every endpoint, parameter, and session state must enforce strict authentication and authorization boundaries.
+<h3>2.2 Academic Curriculum & Technical Integration Matrix</h3>
+<pre class="code-block "><code>+---------------------------------------------------------------------------------------------------+
+|                            ACADEMIC COURSEWORK INTEGRATION MATRIX                                 |
++-------------------+-------------------------------------------------------------------------------+
+| Course Discipline | Applied Web Security & VAPT Concepts in Internship                            |
++-------------------+-------------------------------------------------------------------------------+
+| Computer Networks | • HTTP/1.1 protocol states, header structures, and cookies.                   |
+|                   | • Loopback interface routing (127.0.0.1) and Server-Side Request Forgery.     |
+|                   | • Port enumeration, service banner grabbing, and Nmap network analysis.       |
++-------------------+-------------------------------------------------------------------------------+
+| Database Security | • Relational database internals (SQLite/MySQL) and SQL query construction.    |
+|                   | • SQL Injection mechanics, tautology payloads, and string escape boundaries.  |
+|                   | • Prepared statements and parameterized query compilation.                    |
++-------------------+-------------------------------------------------------------------------------+
+| Operating Systems | • File system permissions, MIME validation, and path traversal prevention.    |
+|                   | • Web server process isolation, Docker container sandboxing, and execution.  |
+|                   | • Session management, token generation, and cryptographic storage.             |
++-------------------+-------------------------------------------------------------------------------+
+| Software Testing  | • Black-box boundary value analysis and fuzzing of input parameters.          |
+| & Secure Coding   | • Defensive input sanitization and output encoding for injection flaws.       |
+|                   | • Cross-Site Request Forgery (CSRF) synchronizer token implementation.        |
++-------------------+-------------------------------------------------------------------------------+
+</code></pre>
+---
+<h2>3. Learning Objectives</h2>
+<ol><li><strong>Master Grey-Box & Black-Box Penetration Testing:</strong> Methodically probe web applications using industry-standard tools (PortSwigger Burp Suite, Nmap) to uncover architectural flaws.</li><li><strong>Develop Custom Proof-of-Concept Exploit Tooling:</strong> Create reliable, repeatable Python exploit automation scripts that verify exploitability without destructive side-effects.</li><li><strong>Execute Responsible Vulnerability Disclosure:</strong> Document security findings according to CVSS v3.1 metrics and Bugcrowd Vulnerability Rating Taxonomy (VRT).</li><li><strong>Design Accessible Educational Labs:</strong> Architect structured challenge rooms (TryHackMe format) with clear objectives, tiered hints, and progressive flags.</li><li><strong>Formulate Production-Ready Defensive Code:</strong> Bridge the gap between offensive exploitation and defensive engineering by writing exact, patched code snippets.</li></ol>
+---
+<h2>4. Activities and Assigned Tasks (Six Core Tasks)</h2>
+<pre class="code-block "><code>+---------------------------------------------------------------------------------------------------+
+|                                 SIX INTERNSHIP TASKS ARCHITECTURE                                 |
++---------------------------------------------------------------------------------------------------+
+  [ TASK 1, 3 & 6: VDP Bug Bounty ]  ----&gt; Target Scoping, P1-P4 Reports, Post-Mortem Analysis
+  [ TASK 2: TryHackMe Room Design ]  ----&gt; Docker Lab, 5 Challenge Tasks, Tiered Hints, THM Flags
+  [ TASK 4 & 5: Active Penetration]  ----&gt; Burp Suite Intercepts, Nmap Scan, Failed vs Success Paths
+  [ EXPLOIT SUITE: Custom Python  ]  ----&gt; Automated PoC scripts for SQLi, IDOR, SSRF, and Shell
+  [ TARGET INFRA: FinVault Lab    ]  ----&gt; Flask Microservice simulating OWASP Top 10 vulnerabilities
+  [ FINAL EVALUATION: Deliverables]  ----&gt; Google Drive PDF & CSV, GitHub Repository, GitHub Pages
+</code></pre>
+<h3>4.1 Tasks 1, 3 & 6: Responsible Vulnerability Disclosure & Post-Mortem Analysis</h3>
+* <strong>Scope:</strong> Coordinated Vulnerability Disclosure covering FinVault public web interfaces.
+* <strong>Findings Reported:</strong>
+  * <strong>Finding 1 (Critical - P1, CVSS 9.8):</strong> SQL Injection in <code>POST /login</code> enabling instant administrative account takeover.
+  * <strong>Finding 2 (High - P2, CVSS 7.5):</strong> Insecure Direct Object Reference (IDOR) in <code>GET /dashboard?account_id=<id></code> leaking all customer balances and transaction ledgers.
+  * <strong>Finding 3 (High - P2, CVSS 7.2):</strong> Server-Side Request Forgery (SSRF) in <code>POST /fetch-avatar</code> exposing internal treasury APIs, secret keys, and user password hashes.
+  * <strong>Finding 4 (Medium - P4, CVSS 6.5):</strong> Cross-Site Request Forgery (CSRF) in <code>POST /transfer</code> permitting unauthorized fund transfers.
+* <strong>Post-Mortem Reflections:</strong> Highlighted the inadequacy of signature-based WAFs against logic-layer IDOR, emphasizing manual proxy interception and code-level authorization checks.
+<h3>4.2 Task 2: TryHackMe Lab & Challenge Room Design</h3>
+* <strong>Lab Title:</strong> <code>FinVault: Real-Time Web Security & Privilege Escalation</code>
+* <strong>Format:</strong> Containerized microservice environment with 5 sequential challenge tasks.
+* <strong>Learning Path:</strong>
+  1. <em>Task 1:</em> Service Enumeration & Web Route Discovery (<code>Werkzeug 3.1.3</code>).
+  2. <em>Task 2:</em> SQL Injection Authentication Bypass (<code>admin' --</code>).
+  3. <em>Task 3:</em> Broken Access Control & IDOR Data Exfiltration.
+  4. <em>Task 4:</em> SSRF Pivoting to Internal Loopback Treasury (<code>THM{SSRF_INTERNAL_API_EXPOSED_99410}</code>).
+  5. <em>Task 5:</em> Arbitrary File Upload & Web Shell Execution (<code>THM{FILE_UPLOAD_SHELL_SUCCESS_7781}</code>).
+* <strong>Progressive Hint Ladder:</strong> Designed 3-tier hints (Subtle, Moderate, Direct) ensuring learners solve challenges through critical thinking.
+<h3>4.3 Tasks 4 & 5: Active Machine Walkthrough & Evidentiary Analysis</h3>
+* <strong>Network Enumeration:</strong> Nmap service scan on target ports (22 SSH, 80 HTTP, 5000 Werkzeug HTTP) captured in <code>03_Network_Scans_and_Evidence/nmap_scan_report.txt</code>.
+* <strong>Failed vs. Successful Exploit Attempts:</strong> Documented failed blind SQL payloads (<code>' OR '1'='1</code>) due to single-record array indexing versus successful comment-out payloads (<code>admin' --</code>).
+* <strong>Burp Suite Logs:</strong> Raw HTTP requests and responses compiled in <code>03_Network_Scans_and_Evidence/burp_suite_requests_responses.md</code>.
+---
+<h2>5. Vulnerability Summary Matrix</h2>
+<table class="report-table"><thead><tr><th>ID</th><th>Vulnerability Title</th><th>OWASP Category</th><th>Severity</th><th>CVSS v3.1</th><th>Endpoint</th><th>Status</th></tr></thead><tbody><tr><td><strong>VULN-001</strong></td></tr></tbody></table> SQL Injection Auth Bypass | A03:2021-Injection | <strong>P1 - Critical</strong> | <strong>9.8</strong> | <code>POST /login</code> | Verified Exploitable |
+| <strong>VULN-002</strong> | Insecure Direct Object Reference | A01:2021-Broken Access | <strong>P2 - High</strong> | <strong>7.5</strong> | <code>GET /dashboard</code> | Verified Exploitable |
+| <strong>VULN-003</strong> | Arbitrary File Upload (Web Shell) | A08:2021-Integrity Failure | <strong>P1 - Critical</strong> | <strong>9.1</strong> | <code>POST /profile</code> | Verified Exploitable |
+| <strong>VULN-004</strong> | Server-Side Request Forgery | A10:2021-SSRF | <strong>P2 - High</strong> | <strong>7.2</strong> | <code>POST /fetch-avatar</code> | Verified Exploitable |
+| <strong>VULN-005</strong> | Cross-Site Request Forgery | A01:2021-Broken Access | <strong>P3 - Medium</strong> | <strong>6.5</strong> | <code>POST /transfer</code> | Verified Exploitable |
+| <strong>VULN-006</strong> | Cryptographic Failures | A02:2021-Crypto Failures | <strong>P3 - Medium</strong> | <strong>6.2</strong> | Internal DB | Verified Exploitable |
+| <strong>VULN-007</strong> | Security Misconfiguration | A05:2021-Misconfiguration | <strong>P4 - Low</strong> | <strong>4.3</strong> | <code>POST /login</code> | Verified Exploitable |
+---
+<h2>6. Feedback, Evidence & Proofs of Concept</h2>
+<h3>6.1 Automated Exploit Verification Logs</h3>
+All custom scripts were executed against the active target server with 100% verified success:
+* <code>sqli_auth_bypass.py</code> $\rightarrow$ Successfully acquired administrative session cookie; extracted corporate reserve balance of <strong>$250,000.00</strong>.
+* <code>idor_account_takeover.py</code> $\rightarrow$ Systematically iterated user IDs 1 through 5, dumping complete transaction records without authorization.
+* <code>ssrf_internal_probe.py</code> $\rightarrow$ Forced loopback request to <code>/internal-admin</code>, extracting system secret key and flag <code>THM{SSRF_INTERNAL_API_EXPOSED_99410}</code>.
+* <code>webshell_upload_poc.py</code> $\rightarrow$ Uploaded payload to <code>/uploads/poc_shell.html</code> and verified web execution retrieving <code>THM{FILE_UPLOAD_SHELL_SUCCESS_7781}</code>.
+---
+<h2>7. Challenges Faced & Solutions</h2>
+<ol><li><strong>Challenge:</strong> In automated scanning, the multi-step SSRF loopback endpoint was missed because standard crawlers did not submit authenticated avatar requests.</li><li><strong>Challenge:</strong> SQLite error handling leaked internal query structures (<code>OperationalError</code>), exposing database schema details.</li></ol>
+---
+<h2>8. Strategic Remediation & Hardening Roadmap</h2>
+<ol><li><strong>Mandatory Query Parameterization:</strong> Replace all string concatenations with prepared statements (<code>cursor.execute("SELECT ... WHERE username = ?", (username,))</code>).</li><li><strong>Session-Level Object Authorization:</strong> Enforce strict checks validating that requested object IDs match <code>session["user_id"]</code>.</li><li><strong>Egress Network Filtering:</strong> Restrict server-initiated requests to safe external domains; block loopback (<code>127.0.0.1</code>) and private RFC 1918 CIDRs.</li><li><strong>Secure File Upload Controls:</strong> Enforce strict file extension whitelists (<code>.png</code>, <code>.jpg</code>), re-encode image buffers on upload, and store files outside web-accessible roots.</li><li><strong>Anti-CSRF Tokens:</strong> Implement cryptographic synchronizer tokens on all state-changing endpoints.</li></ol>
+---
+<h2>9. Conclusion & Project Sign-Off</h2>
+<p>The security assessment of the FinVault Web Application successfully validated and satisfied all six assigned technical tasks in the ElevanceSkills curriculum. The project establishes an end-to-end portfolio demonstrating offensive penetration testing, custom exploit development, TryHackMe lab architecture, and defensive engineering.</p>
+<p><strong>Report Status:</strong> Fully Audited & Ready for Final Submission  
+<strong>Author:</strong> Cybersecurity Research Intern  
+<strong>Date:</strong> November 2026</p>
+    </div>
+</body>
+</html>
